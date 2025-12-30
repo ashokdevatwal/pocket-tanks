@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Tanks - 2D Artillery Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>Pocket Tanks</h1>
+            <div class="game-info">
+                <div class="player-info" id="player1Info">
+                    <h3>Player 1</h3>
+                    <div class="health-bar-container">
+                        <div class="health-bar" id="player1Health"></div>
+                    </div>
+                    <span id="player1HealthText">100</span>
+                </div>
+                <div class="turn-indicator" id="turnIndicator">Player 1's Turn</div>
+                <div class="player-info" id="player2Info">
+                    <h3>Player 2 (AI)</h3>
+                    <div class="health-bar-container">
+                        <div class="health-bar" id="player2Health"></div>
+                    </div>
+                    <span id="player2HealthText">100</span>
+                </div>
+            </div>
+            <div class="wind-indicator">
+                <span>Wind: </span>
+                <span id="windValue">0</span>
+                <span id="windDirection">→</span>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="1200" height="600"></canvas>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="angleSlider">Angle: <span id="angleValue">45</span>°</label>
+                <input type="range" id="angleSlider" min="0" max="180" value="45">
+            </div>
+            <div class="control-group">
+                <label for="powerSlider">Power: <span id="powerValue">50</span>%</label>
+                <input type="range" id="powerSlider" min="10" max="100" value="50">
+            </div>
+            <div class="control-group">
+                <label for="weaponSelect">Weapon:</label>
+                <select id="weaponSelect">
+                    <option value="missile">Missile</option>
+                    <option value="bounce">Bounce Shot</option>
+                    <option value="nuke">Nuke</option>
+                </select>
+            </div>
+            <button id="fireButton" class="fire-button">FIRE!</button>
+        </div>
+        
+        <div id="gameOverScreen" class="game-over hidden">
+            <h2 id="gameOverText">Game Over!</h2>
+            <button id="restartButton" class="restart-button">Play Again</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
