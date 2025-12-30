@@ -3,6 +3,9 @@ const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const GRAVITY = 0.3;
 const MAX_HEALTH = 100;
+const TERRAIN_DEFORM_FACTOR = 0.8;
+const BOUNCE_DAMPING_Y = 0.6;
+const BOUNCE_DAMPING_X = 0.8;
 
 // Game State
 let gameState = {
@@ -75,7 +78,7 @@ function positionTanks() {
 
 // Update Wind
 function updateWind() {
-    gameState.wind = (Math.random() * 6 - 3).toFixed(1);
+    gameState.wind = Math.random() * 6 - 3;
     document.getElementById('windValue').textContent = Math.abs(gameState.wind).toFixed(1);
     document.getElementById('windDirection').textContent = gameState.wind >= 0 ? '→' : '←';
 }
@@ -237,8 +240,8 @@ function updateProjectile() {
         if (proj.y >= terrainY) {
             if (proj.bounces > 0) {
                 // Bounce
-                proj.vy = -proj.vy * 0.6;
-                proj.vx = proj.vx * 0.8;
+                proj.vy = -proj.vy * BOUNCE_DAMPING_Y;
+                proj.vx = proj.vx * BOUNCE_DAMPING_X;
                 proj.y = terrainY - 5;
                 proj.bounces--;
             } else {
@@ -316,7 +319,7 @@ function deformTerrain(x, y, radius) {
         const distance = Math.abs(i - x);
         if (distance < radius) {
             const depression = Math.sqrt(radius * radius - distance * distance);
-            gameState.terrain[Math.floor(i)] += depression * 0.8;
+            gameState.terrain[Math.floor(i)] += depression * TERRAIN_DEFORM_FACTOR;
         }
     }
     positionTanks();
